@@ -1,0 +1,299 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://scripts/ui/wall_view.gd" id="2_wall"]
+[ext_resource type="Script" path="res://scripts/ui/music_button.gd" id="3_music"]
+[ext_resource type="Shader" path="res://shaders/photocopy.gdshader" id="4_copy"]
+[ext_resource type="Script" path="res://scripts/ui/poster_art.gd" id="5_art"]
+
+[sub_resource type="ShaderMaterial" id="poster_copy"]
+shader = ExtResource("4_copy")
+shader_parameter/size_px = Vector2(400, 560)
+shader_parameter/seed = 3.7
+
+[sub_resource type="ShaderMaterial" id="sheet_copy"]
+shader = ExtResource("4_copy")
+shader_parameter/size_px = Vector2(530, 460)
+shader_parameter/seed = 11.2
+
+[sub_resource type="StyleBoxFlat" id="heading_block"]
+content_margin_left = 12.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.0941, 0.0941, 0.1176, 1)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="Wall" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_wall")
+
+[node name="Poster" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -280.0
+offset_right = 200.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = -0.0262
+pivot_offset = Vector2(200, 280)
+mouse_filter = 2
+
+[node name="Paper" type="ColorRect" parent="Poster"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7412, 0.6863, 0.6588, 1)
+
+[node name="Art" type="Control" parent="Poster"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_art")
+
+[node name="Margin" type="MarginContainer" parent="Poster"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Poster/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="ArtSpace" type="Control" parent="Poster/Margin/Content"]
+custom_minimum_size = Vector2(0, 298)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="SpacerAbove" type="Control" parent="Poster/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Menu" type="VBoxContainer" parent="Poster/Margin/Content"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="NewGameButton" type="Button" parent="Poster/Margin/Content/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "NEW GAME"
+
+[node name="HowToPlayButton" type="Button" parent="Poster/Margin/Content/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "HOW TO PLAY"
+
+[node name="CreditsButton" type="Button" parent="Poster/Margin/Content/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CREDITS"
+
+[node name="QuitButton" type="Button" parent="Poster/Margin/Content/Menu"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "QUIT"
+
+[node name="SpacerBelow" type="Control" parent="Poster/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="Imprint" type="Label" parent="Poster/Margin/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0941, 0.0941, 0.1176, 0.8)
+theme_override_font_sizes/font_size = 11
+text = "Printed and pasted without permission."
+horizontal_alignment = 1
+
+[node name="Copy" type="ColorRect" parent="Poster"]
+material = SubResource("poster_copy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Credits" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CreditsBackdrop" type="Control" parent="Credits"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreditsSheet" type="Control" parent="Credits"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -255.0
+offset_right = 480.0
+offset_bottom = 285.0
+grow_horizontal = 2
+grow_vertical = 2
+rotation = 0.0349
+pivot_offset = Vector2(265, 270)
+
+[node name="Paper" type="ColorRect" parent="Credits/CreditsSheet"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7412, 0.6863, 0.6588, 1)
+
+[node name="Margin" type="MarginContainer" parent="Credits/CreditsSheet"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="Content" type="VBoxContainer" parent="Credits/CreditsSheet/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="HeadingBlock" type="PanelContainer" parent="Credits/CreditsSheet/Margin/Content"]
+layout_mode = 2
+size_flags_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("heading_block")
+
+[node name="CreditsHeading" type="Label" parent="Credits/CreditsSheet/Margin/Content/HeadingBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7412, 0.6863, 0.6588, 1)
+theme_override_font_sizes/font_size = 22
+text = "CREDITS"
+
+[node name="Columns" type="HBoxContainer" parent="Credits/CreditsSheet/Margin/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 28
+
+[node name="CreditsTeam" type="RichTextLabel" parent="Credits/CreditsSheet/Margin/Content/Columns"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.0941, 0.0941, 0.1176, 1)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="CreditsOther" type="RichTextLabel" parent="Credits/CreditsSheet/Margin/Content/Columns"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.0941, 0.0941, 0.1176, 1)
+theme_override_font_sizes/normal_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Spacer" type="Control" parent="Credits/CreditsSheet/Margin/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BackButton" type="Button" parent="Credits/CreditsSheet/Margin/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "BACK"
+
+[node name="BackBufferCopy" type="BackBufferCopy" parent="Credits/CreditsSheet"]
+copy_mode = 2
+
+[node name="Copy" type="ColorRect" parent="Credits/CreditsSheet"]
+material = SubResource("sheet_copy")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="MusicCorner" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -46.0
+offset_bottom = 40.0
+grow_horizontal = 0
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+mouse_filter = 2
+
+[node name="MusicButton" type="Button" parent="MusicCorner"]
+layout_mode = 2
+script = ExtResource("3_music")

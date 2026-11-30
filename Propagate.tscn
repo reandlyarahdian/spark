@@ -1,0 +1,836 @@
+[gd_scene format=3 uid="uid://bq3huk364skd3"]
+
+[ext_resource type="Script" uid="uid://dp4ldig0vnyrq" path="res://scripts/ui/propagate_screen.gd" id="1_screen"]
+[ext_resource type="Script" uid="uid://cd4jd7tok51gp" path="res://scripts/ui/map_view.gd" id="2_map"]
+[ext_resource type="Script" path="res://scripts/ui/poster_dialog.gd" id="3_poster"]
+[ext_resource type="Script" path="res://scripts/ui/confirm_dialog.gd" id="4_confirm"]
+[ext_resource type="Script" path="res://scripts/ui/turn_fx.gd" id="5_fx"]
+[ext_resource type="Script" path="res://scripts/ui/goal_bar.gd" id="6_goal"]
+[ext_resource type="Script" path="res://scripts/ui/event_dialog.gd" id="7_event"]
+[ext_resource type="Script" path="res://scripts/ui/speech_dialog.gd" id="8_speech"]
+[ext_resource type="Script" path="res://scripts/ui/district_dialog.gd" id="9_district"]
+[ext_resource type="Script" path="res://scripts/ui/music_button.gd" id="10_music"]
+[ext_resource type="Script" path="res://scripts/ui/paper_background.gd" id="11_paper"]
+
+[sub_resource type="StyleBoxFlat" id="condition_band"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 12.0
+content_margin_bottom = 5.0
+bg_color = Color(0.0941, 0.0941, 0.1176, 1)
+
+[node name="Propagate" type="Control" unique_id=63625258]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+
+[node name="Background" type="ColorRect" parent="." node_paths=PackedStringArray("quiet_area", "page_below") unique_id=1733920451]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7412, 0.6863, 0.6588, 1)
+script = ExtResource("11_paper")
+quiet_area = NodePath("../VBoxContainer/Map/MapView")
+page_below = NodePath("../VBoxContainer/ConditionBand")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1539666511]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConditionBand" type="PanelContainer" parent="VBoxContainer" unique_id=1739204618]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("condition_band")
+
+[node name="ConditionLabel" type="RichTextLabel" parent="VBoxContainer/ConditionBand" unique_id=186395150]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.7412, 0.6863, 0.6588, 1)
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+text = "[center]EVENT CONDITION   [b]Normal[/b][/center]"
+fit_content = true
+scroll_active = false
+autowrap_mode = 0
+
+[node name="MusicButton" type="Button" parent="VBoxContainer/ConditionBand" unique_id=1482093716]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+script = ExtResource("10_music")
+
+[node name="Indicator" type="MarginContainer" parent="VBoxContainer" unique_id=1552140290]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Indicator" unique_id=901067333]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Indicator/HBoxContainer" unique_id=1281434025]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer" unique_id=1368097905]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=794712450]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1850091379]
+layout_mode = 2
+
+[node name="StealthLabel" type="Label" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1213896177]
+custom_minimum_size = Vector2(200, 27)
+layout_mode = 2
+text = "Stealth"
+vertical_alignment = 1
+
+[node name="StealthBar" type="ProgressBar" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=694595131]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "If this runs out, the government finds you. Posting in watched places costs the most; working restores some."
+theme_type_variation = &"BarStealth"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1684457747]
+layout_mode = 2
+
+[node name="AngerLabel" type="Label" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=797349801]
+custom_minimum_size = Vector2(200, 27)
+layout_mode = 2
+text = "Anger"
+vertical_alignment = 1
+
+[node name="AngerBar" type="ProgressBar" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer2" unique_id=491288920]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "When this is full, the uprising starts and your consciousness is assessed."
+theme_type_variation = &"BarAnger"
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=247684582]
+layout_mode = 2
+
+[node name="ConsciousnessLabel" type="Label" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1659542914]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 27)
+layout_mode = 2
+text = "Consciousness"
+vertical_alignment = 1
+
+[node name="ConsciousnessBar" type="ProgressBar" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer/HBoxContainer/VBoxContainer/HBoxContainer3" unique_id=1045990026]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 27)
+layout_mode = 2
+size_flags_horizontal = 3
+tooltip_text = "Class consciousness across the city. It must be past the line when anger fills up, or the uprising is crushed."
+theme_type_variation = &"BarConsciousness"
+script = ExtResource("6_goal")
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Indicator/HBoxContainer" unique_id=1807013446]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="VBoxContainer/Indicator/HBoxContainer" unique_id=580715405]
+custom_minimum_size = Vector2(260, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="MoneyLabel" type="Label" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer2" unique_id=310347475]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Money : 10000 Nuxt"
+
+[node name="PeopleLabel" type="Label" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer2" unique_id=2141565135]
+unique_name_in_owner = true
+layout_mode = 2
+text = "People : 1"
+
+[node name="InfoLabel" type="Label" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer2" unique_id=1460287712]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Info : 0"
+
+[node name="TurnLabel" type="Label" parent="VBoxContainer/Indicator/HBoxContainer/VBoxContainer2" unique_id=858297814]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Turn : 1"
+
+[node name="Map" type="MarginContainer" parent="VBoxContainer" unique_id=1907823022]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 4
+
+[node name="MapView" type="Control" parent="VBoxContainer/Map" unique_id=842915067]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_map")
+
+[node name="Log" type="RichTextLabel" parent="VBoxContainer/Map" unique_id=1023665198]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.85)
+custom_minimum_size = Vector2(780, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_font_size = 12
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Buttons" type="MarginContainer" parent="VBoxContainer" unique_id=740962159]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Buttons" unique_id=1588083093]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TalkButton" type="Button" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=1619065747]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "Talk with locals: +info for the Prepare phase and a chance to recruit. Members you recruit give you influence here. Small stealth risk."
+text = "TALK"
+
+[node name="WalkButton" type="Button" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=1513602539]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "Move along a road to a connected location."
+toggle_mode = true
+text = "WALK"
+
+[node name="PostButton" type="Button" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=752211638]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "Put up a poster here. It also reaches connected locations. Costs stealth, more in watched places."
+text = "POST"
+
+[node name="WorkButton" type="Button" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=811430381]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "Work a shift: earn money and keep your cover (+stealth)."
+text = "WORK"
+
+
+[node name="SpeechButton" type="Button" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=237598246]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "Only where a local event gathers a crowd: speak to it. A big push to consciousness or anger, with a chance of being spotted."
+text = "SPEECH"
+
+[node name="MobiliseButton" type="Button" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=846213907]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+tooltip_text = "Only where your influence is full: your members call people into the streets and an insurrection starts here. Once per location per run."
+text = "MOBILISE"
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=1269480512]
+layout_mode = 2
+
+[node name="APLabel" type="Label" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=917335604]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+text = "AP : 3/3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ActiveLabel" type="Label" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=1720394851]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 1
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="EndTurnButton" type="Button" parent="VBoxContainer/Buttons/HBoxContainer" unique_id=1749935230]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+tooltip_text = "Refill AP. Ideas and anger spread along the roads. Locations above the neutral point push the global bars up, those below pull them down. The government reacts."
+text = "END TURN"
+
+[node name="HoverCard" type="PanelContainer" parent="." unique_id=1302948175]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="HoverCard" unique_id=774102938]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HoverCard/MarginContainer" unique_id=1658203347]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="HoverTitle" type="Label" parent="HoverCard/MarginContainer/VBoxContainer" unique_id=911384620]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "Location"
+
+[node name="HoverStats" type="RichTextLabel" parent="HoverCard/MarginContainer/VBoxContainer" unique_id=1489260573]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="TurnFx" type="Control" parent="." unique_id=1067244893]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_fx")
+
+[node name="PosterDialog" type="Control" parent="." unique_id=1199470536]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_poster")
+
+[node name="Dim" type="ColorRect" parent="PosterDialog" unique_id=1823590174]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="PosterDialog" unique_id=962731458]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PosterDialog/CenterContainer" unique_id=1377608215]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PosterDialog/CenterContainer/PanelContainer" unique_id=518839062]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer" unique_id=1704418392]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="PosterDialogTitle" type="Label" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1093846251]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 22
+text = "Put up a poster"
+horizontal_alignment = 1
+
+[node name="PosterDialogHint" type="Label" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1256730089]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="PosterScroll" type="ScrollContainer" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1385720946]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="PosterCards" type="GridContainer" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/PosterScroll" unique_id=698154720]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 4
+
+[node name="ButtonRow" type="HBoxContainer" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1641297503]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PosterCancelButton" type="Button" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=430915826]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "Cancel"
+
+[node name="PosterConfirmButton" type="Button" parent="PosterDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1980352617]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 36)
+layout_mode = 2
+disabled = true
+text = "Put up poster"
+
+[node name="SpeechDialog" type="Control" parent="." unique_id=617345024]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("8_speech")
+
+[node name="Dim" type="ColorRect" parent="SpeechDialog" unique_id=1288710754]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="SpeechDialog" unique_id=1360469321]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="SpeechDialog/CenterContainer" unique_id=2096100226]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SpeechDialog/CenterContainer/PanelContainer" unique_id=1140133853]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SpeechDialog/CenterContainer/PanelContainer/MarginContainer" unique_id=1185291859]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SpeechDialogTitle" type="Label" parent="SpeechDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1741693921]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 22
+text = "Give a speech"
+horizontal_alignment = 1
+
+[node name="SpeechDialogHint" type="Label" parent="SpeechDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=376945311]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+horizontal_alignment = 1
+
+[node name="SpeechCards" type="HBoxContainer" parent="SpeechDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1167705923]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ButtonRow" type="HBoxContainer" parent="SpeechDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=152738351]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SpeechCancelButton" type="Button" parent="SpeechDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1039704234]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "Cancel"
+
+[node name="SpeechConfirmButton" type="Button" parent="SpeechDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1782043365]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 36)
+layout_mode = 2
+disabled = true
+text = "Give speech"
+
+[node name="ConfirmDialog" type="Control" parent="." unique_id=2016482937]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_confirm")
+
+[node name="Dim" type="ColorRect" parent="ConfirmDialog" unique_id=1584077213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="ConfirmDialog" unique_id=884126730]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ConfirmDialog/CenterContainer" unique_id=1318845502]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ConfirmDialog/CenterContainer/PanelContainer" unique_id=470336918]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer" unique_id=1748309215]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ConfirmTitle" type="Label" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=596271348]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 22
+text = "Confirm"
+horizontal_alignment = 1
+
+[node name="ConfirmBody" type="RichTextLabel" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1902553871]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ButtonRow" type="HBoxContainer" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1105978264]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ConfirmCancelButton" type="Button" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=322640917]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "Cancel"
+
+[node name="ConfirmOkButton" type="Button" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1659920483]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 36)
+layout_mode = 2
+text = "Confirm"
+
+[node name="DistrictDialog" type="Control" parent="." unique_id=1947305521]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("9_district")
+
+[node name="Dim" type="ColorRect" parent="DistrictDialog" unique_id=1203384765]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="DistrictDialog" unique_id=1630259487]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="DistrictDialog/CenterContainer" unique_id=1871204336]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="DistrictDialog/CenterContainer/PanelContainer" unique_id=1415936082]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer" unique_id=1092738465]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="VBoxContainer" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1556043918]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="DistrictTitle" type="Label" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1338472019]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 24
+text = "Location"
+
+[node name="DistrictInfo" type="RichTextLabel" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Header" unique_id=1764093285]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="DistrictBars" type="GridContainer" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1289550613]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 14
+theme_override_constants/v_separation = 8
+columns = 3
+
+[node name="HSeparator" type="HSeparator" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1017382946]
+layout_mode = 2
+
+[node name="DistrictBody" type="RichTextLabel" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1925560071]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ButtonRow" type="HBoxContainer" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1170448329]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="DistrictCloseButton" type="Button" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1488710352]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "Close"
+
+[node name="DistrictWalkButton" type="Button" parent="DistrictDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow" unique_id=1603927714]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 36)
+layout_mode = 2
+text = "WALK HERE (1)"
+
+[node name="EventDialog" type="Control" parent="." unique_id=1731508264]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_event")
+
+[node name="Dim" type="ColorRect" parent="EventDialog" unique_id=402916375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="EventDialog" unique_id=1960734821]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="EventDialog/CenterContainer" unique_id=1288350917]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="EventDialog/CenterContainer/PanelContainer" unique_id=845527703]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="EventDialog/CenterContainer/PanelContainer/MarginContainer" unique_id=1517203654]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EventKicker" type="Label" parent="EventDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=623178490]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "BREAKING NEWS"
+horizontal_alignment = 1
+
+[node name="EventTitle" type="Label" parent="EventDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1102658943]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 26
+text = "Event"
+horizontal_alignment = 1
+
+[node name="EventBody" type="RichTextLabel" parent="EventDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1874035116]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="EventOkButton" type="Button" parent="EventDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=271059384]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "OK"
+
+[node name="OutcomePanel" type="Control" parent="." unique_id=673412958]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="OutcomePanel" unique_id=1201856647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="OutcomePanel" unique_id=1842211705]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="OutcomePanel/CenterContainer" unique_id=436957981]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="OutcomePanel/CenterContainer/PanelContainer" unique_id=1091124519]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OutcomePanel/CenterContainer/PanelContainer/MarginContainer" unique_id=1567092138]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="OutcomeTitle" type="Label" parent="OutcomePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=258603711]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 28
+text = "Outcome"
+horizontal_alignment = 1
+
+[node name="OutcomeBody" type="Label" parent="OutcomePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1938476520]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="OutcomeButton" type="Button" parent="OutcomePanel/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1612785339]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Continue"

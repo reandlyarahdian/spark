@@ -1,0 +1,843 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/prepare_screen.gd" id="1_screen"]
+[ext_resource type="Script" path="res://scripts/ui/prepare_event_panel.gd" id="2_event"]
+[ext_resource type="Script" path="res://scripts/ui/event_dialog.gd" id="3_result"]
+[ext_resource type="Script" path="res://scripts/ui/confirm_dialog.gd" id="4_confirm"]
+[ext_resource type="Script" path="res://scripts/ui/music_button.gd" id="5_music"]
+[ext_resource type="Script" path="res://scripts/ui/paper_background.gd" id="paper_bg"]
+[ext_resource type="Script" path="res://scripts/ui/poster_sprite.gd" id="poster_sprite"]
+
+[sub_resource type="StyleBoxFlat" id="slider_track"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.6235, 0.5725, 0.5451, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="slider_consciousness"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.0941, 0.0941, 0.1176, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="slider_anger"]
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+bg_color = Color(0.5608, 0.3569, 0.3569, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="Prepare" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.7412, 0.6863, 0.6588, 1)
+script = ExtResource("paper_bg")
+
+[node name="Main" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0
+
+[node name="Header" type="MarginContainer" parent="Main"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 6
+
+[node name="HBox" type="HBoxContainer" parent="Main/Header"]
+layout_mode = 2
+theme_override_constants/separation = 28
+
+[node name="Titles" type="VBoxContainer" parent="Main/Header/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="TitleLabel" type="Label" parent="Main/Header/HBox/Titles"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 24
+text = "Prepare"
+
+[node name="SubtitleLabel" type="Label" parent="Main/Header/HBox/Titles"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+
+[node name="MoneyLabel" type="Label" parent="Main/Header/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "Money"
+
+[node name="InfoLabel" type="Label" parent="Main/Header/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "Info"
+
+[node name="PeopleLabel" type="Label" parent="Main/Header/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "People"
+
+[node name="LabourLabel" type="Label" parent="Main/Header/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "Labour"
+
+[node name="MusicButton" type="Button" parent="Main/Header/HBox"]
+layout_mode = 2
+size_flags_vertical = 4
+script = ExtResource("5_music")
+icon_color = Color(0.0941, 0.0941, 0.1176, 1)
+
+[node name="Steps" type="MarginContainer" parent="Main"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="StepBar" type="HBoxContainer" parent="Main/Steps"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HSeparator" type="HSeparator" parent="Main"]
+layout_mode = 2
+
+[node name="Body" type="MarginContainer" parent="Main"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 8
+
+[node name="Pages" type="MarginContainer" parent="Main/Body"]
+layout_mode = 2
+
+[node name="BriefingPage" type="HBoxContainer" parent="Main/Body/Pages"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ReportPanel" type="PanelContainer" parent="Main/Body/Pages/BriefingPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/BriefingPage/ReportPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Main/Body/Pages/BriefingPage/ReportPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ReportHeading" type="Label" parent="Main/Body/Pages/BriefingPage/ReportPanel/Margin/VBox"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "REPORT"
+
+[node name="ReportText" type="RichTextLabel" parent="Main/Body/Pages/BriefingPage/ReportPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="EventPanelBox" type="PanelContainer" parent="Main/Body/Pages/BriefingPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.2
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/BriefingPage/EventPanelBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="EventPanel" type="VBoxContainer" parent="Main/Body/Pages/BriefingPage/EventPanelBox/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+script = ExtResource("2_event")
+
+[node name="ChoiceKicker" type="Label" parent="Main/Body/Pages/BriefingPage/EventPanelBox/Margin/EventPanel"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "DECISION"
+
+[node name="ChoiceTitle" type="Label" parent="Main/Body/Pages/BriefingPage/EventPanelBox/Margin/EventPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 24
+text = "Event"
+
+[node name="ChoiceBody" type="RichTextLabel" parent="Main/Body/Pages/BriefingPage/EventPanelBox/Margin/EventPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ChoiceCards" type="HBoxContainer" parent="Main/Body/Pages/BriefingPage/EventPanelBox/Margin/EventPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChoiceConfirmButton" type="Button" parent="Main/Body/Pages/BriefingPage/EventPanelBox/Margin/EventPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 36)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Choose"
+
+[node name="ChoiceOutcome" type="RichTextLabel" parent="Main/Body/Pages/BriefingPage/EventPanelBox/Margin/EventPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="IdeasPage" type="HBoxContainer" parent="Main/Body/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="IdeasPanel" type="PanelContainer" parent="Main/Body/Pages/IdeasPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.3
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/IdeasPage/IdeasPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HBox" type="HBoxContainer" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="Heading" type="Label" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin/VBox/HBox"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 12
+text = "IDEAS"
+
+[node name="PullButton" type="Button" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin/VBox/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 36)
+layout_mode = 2
+text = "Develop"
+
+[node name="IdeasHint" type="RichTextLabel" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="HSeparator" type="HSeparator" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="StashScroll" type="ScrollContainer" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="StashList" type="RichTextLabel" parent="Main/Body/Pages/IdeasPage/IdeasPanel/Margin/VBox/StashScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="MeansPanel" type="PanelContainer" parent="Main/Body/Pages/IdeasPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/IdeasPage/MeansPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Main/Body/Pages/IdeasPage/MeansPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Main/Body/Pages/IdeasPage/MeansPanel/Margin/VBox"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "MEANS OF PRODUCTION"
+
+[node name="MeansText" type="RichTextLabel" parent="Main/Body/Pages/IdeasPage/MeansPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 14
+theme_override_font_sizes/bold_font_size = 14
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="UpgradeButton" type="Button" parent="Main/Body/Pages/IdeasPage/MeansPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+text = "Upgrade"
+
+[node name="DesignPage" type="HBoxContainer" parent="Main/Body/Pages"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="MessagePanel" type="PanelContainer" parent="Main/Body/Pages/DesignPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/DesignPage/MessagePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Main/Body/Pages/DesignPage/MessagePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Heading" type="Label" parent="Main/Body/Pages/DesignPage/MessagePanel/Margin/VBox"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "MESSAGE"
+
+[node name="MessageScroll" type="ScrollContainer" parent="Main/Body/Pages/DesignPage/MessagePanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="MessageCards" type="VBoxContainer" parent="Main/Body/Pages/DesignPage/MessagePanel/Margin/VBox/MessageScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DesignPanel" type="PanelContainer" parent="Main/Body/Pages/DesignPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.35
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/DesignPage/DesignPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="DesignScroll" type="ScrollContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin"]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="VBox" type="VBoxContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="DesignHeading" type="Label" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "DESIGN"
+
+[node name="SliderGrid" type="GridContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 6
+columns = 3
+
+[node name="ConsciousnessName" type="Label" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/SliderGrid"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Consciousness"
+
+[node name="ConsciousnessSlider" type="HSlider" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/SliderGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("slider_track")
+theme_override_styles/grabber_area = SubResource("slider_consciousness")
+theme_override_styles/grabber_area_highlight = SubResource("slider_consciousness")
+step = 1.0
+
+[node name="ConsciousnessValue" type="Label" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/SliderGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="AngerName" type="Label" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/SliderGrid"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Anger"
+
+[node name="AngerSlider" type="HSlider" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/SliderGrid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/slider = SubResource("slider_track")
+theme_override_styles/grabber_area = SubResource("slider_anger")
+theme_override_styles/grabber_area_highlight = SubResource("slider_anger")
+step = 1.0
+
+[node name="AngerValue" type="Label" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/SliderGrid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(92, 0)
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="FormatRow" type="HBoxContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="FormatName" type="Label" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/FormatRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+text = "Format"
+
+[node name="FormatButtons" type="HBoxContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/FormatRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="PerkRow" type="HBoxContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PerkName" type="Label" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/PerkRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+size_flags_vertical = 0
+text = "Idea"
+
+[node name="PerkButtons" type="HFlowContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/PerkRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="PreviewRow" type="HBoxContainer" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="DesignPreview" type="RichTextLabel" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/PreviewRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+size_flags_stretch_ratio = 1.7
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="PosterPreview" type="Control" parent="Main/Body/Pages/DesignPage/DesignPanel/Margin/DesignScroll/VBox/PreviewRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("poster_sprite")
+
+[node name="Side" type="VBoxContainer" parent="Main/Body/Pages/DesignPage"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PrintPanel" type="PanelContainer" parent="Main/Body/Pages/DesignPage/Side"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/DesignPage/Side/PrintPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PrintHeading" type="Label" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox"]
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "PRINT"
+
+[node name="GlueRow" type="HBoxContainer" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="GlueName" type="Label" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox/GlueRow"]
+custom_minimum_size = Vector2(60, 0)
+size_flags_vertical = 0
+layout_mode = 2
+text = "Glue"
+
+[node name="GlueButtons" type="HFlowContainer" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox/GlueRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="CopiesRow" type="HBoxContainer" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CopiesName" type="Label" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox/CopiesRow"]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "Copies"
+
+[node name="CopiesMinus" type="Button" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox/CopiesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+text = "−"
+
+[node name="CopiesLabel" type="Label" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox/CopiesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 0)
+layout_mode = 2
+text = "1"
+horizontal_alignment = 1
+
+[node name="CopiesPlus" type="Button" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox/CopiesRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(34, 0)
+layout_mode = 2
+text = "+"
+
+[node name="CopiesMax" type="Button" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox/CopiesRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Max"
+
+[node name="CostLabel" type="RichTextLabel" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="PrintButton" type="Button" parent="Main/Body/Pages/DesignPage/Side/PrintPanel/Margin/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+text = "Print"
+
+[node name="InventoryPanel" type="PanelContainer" parent="Main/Body/Pages/DesignPage/Side"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Main/Body/Pages/DesignPage/Side/InventoryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="VBox" type="VBoxContainer" parent="Main/Body/Pages/DesignPage/Side/InventoryPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InventoryTitle" type="Label" parent="Main/Body/Pages/DesignPage/Side/InventoryPanel/Margin/VBox"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "POSTERS IN HAND"
+
+[node name="InventoryScroll" type="ScrollContainer" parent="Main/Body/Pages/DesignPage/Side/InventoryPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="InventoryList" type="RichTextLabel" parent="Main/Body/Pages/DesignPage/Side/InventoryPanel/Margin/VBox/InventoryScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="Footer" type="MarginContainer" parent="Main"]
+layout_mode = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 12
+
+[node name="HBox" type="HBoxContainer" parent="Main/Footer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Log" type="RichTextLabel" parent="Main/Footer/HBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 13
+theme_override_font_sizes/bold_font_size = 13
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="NextButton" type="Button" parent="Main/Footer/HBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 38)
+layout_mode = 2
+text = "Next"
+
+[node name="ResultDialog" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3_result")
+
+[node name="Dim" type="ColorRect" parent="ResultDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="ResultDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ResultDialog/CenterContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ResultDialog/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 22
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ResultDialog/CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EventKicker" type="Label" parent="ResultDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "PRINTED"
+horizontal_alignment = 1
+
+[node name="EventTitle" type="Label" parent="ResultDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 26
+text = "Result"
+horizontal_alignment = 1
+
+[node name="EventBody" type="RichTextLabel" parent="ResultDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="EventOkButton" type="Button" parent="ResultDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 36)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "OK"
+
+[node name="ConfirmDialog" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_confirm")
+
+[node name="Dim" type="ColorRect" parent="ConfirmDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0941, 0.0941, 0.1176, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="ConfirmDialog"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ConfirmDialog/CenterContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ConfirmDialog/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ConfirmTitle" type="Label" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"Heading"
+theme_override_font_sizes/font_size = 22
+text = "Confirm"
+horizontal_alignment = 1
+
+[node name="ConfirmBody" type="RichTextLabel" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 15
+theme_override_font_sizes/bold_font_size = 15
+bbcode_enabled = true
+fit_content = true
+scroll_active = false
+
+[node name="ButtonRow" type="HBoxContainer" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="ConfirmCancelButton" type="Button" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "Cancel"
+
+[node name="ConfirmOkButton" type="Button" parent="ConfirmDialog/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 36)
+layout_mode = 2
+text = "Confirm"
